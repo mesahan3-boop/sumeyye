@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Sümeyye için animasyon</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 28px;
+    transition: background-color 0.5s;
+  }
+  #mesaj {
+    color: black;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<div id="mesaj"></div>
+<script>
+const cumleler = [
+    "Sümeyye, senin adını duymak bile bir tebessüm sebebi.",
+    "Gülüşün, en kasvetli günü bile aydınlatabilir.",
+    "Sende hem zarafet, hem huzur var.",
+    "Sen sadece güzelliğin değil, iyi kalpliliğin de sembolüsün.",
+    "Sümeyye, seni anlatmaya kelimeler bazen yetmez."
+];
+
+const renkler = ["#e6194B","#3cb44b","#ffe119","#4363d8","#f58231","#911eb4"];
+const bgRenkler = ["#ffcccc","#ccffcc","#ffffcc","#cce5ff","#e5ccff","#ccffff"];
+let i = 0;
+
+function randomRenk() {
+    return renkler[Math.floor(Math.random()*renkler.length)];
+}
+
+function randomBg() {
+    return bgRenkler[Math.floor(Math.random()*bgRenkler.length)];
+}
+
+function yazHarfHarf(yazi, callback) {
+    const mesajDiv = document.getElementById("mesaj");
+    let j = 0;
+    function yaz() {
+        if (j < yazi.length) {
+            const span = document.createElement("span");
+            span.textContent = yazi[j];
+            span.style.color = randomRenk();
+            mesajDiv.appendChild(span);
+            document.body.style.backgroundColor = randomBg();
+            j++;
+            setTimeout(yaz, 50);
+        } else {
+            mesajDiv.appendChild(document.createElement("br"));
+            mesajDiv.appendChild(document.createElement("br"));
+            if(callback) callback();
+        }
+    }
+    yaz();
+}
+
+function yazCumleler(index=0) {
+    if(index < cumleler.length){
+        yazHarfHarf(cumleler[index], () => setTimeout(() => yazCumleler(index+1), 500));
+    } else {
+        yazHarfHarf("Muhammed");
+    }
+}
+
+yazCumleler();
+</script>
+</body>
+</html>
